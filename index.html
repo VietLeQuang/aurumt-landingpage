@@ -1,0 +1,1018 @@
+<!doctype html>
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    
+    <title>AURUMT - Kim chỉ nam giao dịch vàng</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#1c3700",
+              "primary-fixed": "#a1fa49",
+              "on-primary-container": "#2e5600",
+              "on-secondary-fixed": "#1b1b1b",
+              primary: "#98f040",
+              "on-surface-variant": "#c0cab1",
+              secondary: "#c6c6c6",
+              surface: "#131313",
+              background: "#000000",
+              "tertiary-container": "#ff9bf0",
+              "on-tertiary-container": "#7d2977",
+              "on-error": "#690005",
+              error: "#ffb4ab",
+              "on-primary-fixed-variant": "#2a5000",
+              "tertiary-fixed": "#ffd7f4",
+              "secondary-fixed-dim": "#c6c6c6",
+              "secondary-container": "#474747",
+              "surface-tint": "#87dc2c",
+              "on-tertiary-fixed": "#380037",
+              "on-primary-fixed": "#0e2000",
+              "on-secondary-container": "#b5b5b5",
+              "secondary-fixed": "#e2e2e2",
+              "error-container": "#93000a",
+              "inverse-primary": "#3a6a00",
+              "on-tertiary": "#5b0358",
+              "on-error-container": "#ffdad6",
+              "primary-container": "#7ed321",
+              "surface-container-lowest": "#0e0e0e",
+              "on-secondary": "#303030",
+              "surface-bright": "#393939",
+              "outline-variant": "#414a36",
+              "primary-fixed-dim": "#87dc2c",
+              "surface-dim": "#131313",
+              "surface-container": "#20201f",
+              "on-secondary-fixed-variant": "#474747",
+              "surface-variant": "#353535",
+              "surface-container-highest": "#353535",
+              "tertiary-fixed-dim": "#ffabf0",
+              "inverse-surface": "#e5e2e1",
+              "on-background": "#e5e2e1",
+              "inverse-on-surface": "#313030",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "on-tertiary-fixed-variant": "#762371",
+              outline: "#8a947d",
+              "surface-container-low": "#1c1b1b",
+              tertiary: "#ffc9f2",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              base: "8px",
+              lg: "48px",
+              xs: "4px",
+              md: "24px",
+              xl: "80px",
+              sm: "12px",
+              "container-max": "1200px",
+              gutter: "24px",
+            },
+            fontFamily: {
+                "headline-lg-mobile": ["Sora", "sans-serif"],
+                "body-lg": ["Sora", "sans-serif"],
+                "display-xl": ["Sora", "sans-serif"],
+                "headline-md": ["Sora", "sans-serif"],
+                "label-sm": ["Sora", "sans-serif"],
+                "headline-lg": ["Sora", "sans-serif"],
+                "body-md": ["Sora", "sans-serif"],
+                },
+                            fontSize: {
+              "headline-lg-mobile": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "700" },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-xl": [
+                "64px",
+                {
+                  lineHeight: "72px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "800",
+                },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .glow-hover:hover {
+        box-shadow: 0 0 20px rgba(126, 211, 33, 0.4);
+      }
+      .void-bg {
+        background-color: #000000;
+      }
+      .card-border {
+        border: 1px solid #2c2c2c;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2c2c2c;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #98f040;
+      }
+      * {
+        font-family:
+          "Sora",
+          Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+      }
+      html,
+      body {
+        font-family:
+          "Sora",
+          Inter,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- Top Navigation Bar -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md"
+    >
+      <div
+        class="flex justify-between items-center py-6 px-gutter w-full max-w-container-max mx-auto"
+      >
+        <div class="flex items-center gap-2">
+          <span
+            class="material-symbols-outlined text-primary text-3xl"
+            data-icon="bar_chart"
+            >bar_chart</span
+          >
+          <span
+            class="font-display-xl text-headline-md font-extrabold tracking-tighter text-on-surface"
+            >AURUMT</span
+          >
+        </div>
+      </div>
+    </header>
+    <!-- Hero Section -->
+    <section
+      class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-gutter overflow-hidden"
+    >
+      <!-- Background Chart Pattern -->
+      <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent via-background to-background"
+        ></div>
+        <img
+          alt="Forex Chart Background"
+          class="w-full h-full object-cover grayscale"
+          data-alt="A detailed digital stock market candlestick chart display with glowing green and red bars against a deep black background. The image features high-tech data visualizations and intricate analytical lines that represent currency exchange fluctuations. The atmosphere is professional, urgent, and sophisticated, illuminated by the vibrant neon glow of the price indicators in a dark, tech-focused environment."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrd-4pmkjDLim50XuJ5toQmhUWJTLlEBDFUTk7GwCkPeZ1_uzslQf3XmrrFd2uJt76kz3G4aQchGToIxuBg6ZSZVrtGVbL5HOEat4pj60eDaIkLE9IhKKfcfSE9F5n_8Q67xTlDJhikbGhzcvhnji66hUqV4zq8kt_Z3p9VgBJN8fhSwdB3eVmseGtzDXaD0NiE4RYKwJJAVeD2LJOD9Yuiz4LwVNk1-Rzd-N9APef7SpFirzgNTvAglaiKMrO0ct42cqNVPR2uZA"
+        />
+      </div>
+      <div class="relative z-10 text-center max-w-3xl mx-auto">
+        <h1
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-4 text-white"
+        >
+          KIM CHỈ NAM<br /><span class="text-primary">GIAO DỊCH VÀNG</span>
+        </h1>
+        <p
+          class="font-body-md text-body-md text-on-surface-variant mb-12 max-w-xl mx-auto"
+        >
+          Một nơi để cùng quan sát thị trường, trao đổi quan điểm và học hỏi
+          kinh nghiệm, phương pháp giao dịch vàng
+        </p>
+        <!-- Quick Access Icons -->
+        <div
+          class="grid grid-cols-3 gap-4 md:gap-8 mb-16 w-full max-w-lg mx-auto"
+        >
+          <a
+            class="flex flex-col items-center gap-3 group transition-transform active:scale-95"
+            href="#signals"
+          >
+            <div
+              class="w-16 h-16 rounded-full flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-3xl"
+                data-icon="sensors"
+                >sensors</span
+              >
+            </div>
+            <span
+              class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary"
+              >Góc nhìn thị trường</span
+            >
+          </a>
+          <a
+            class="flex flex-col items-center gap-3 group transition-transform active:scale-95"
+            href="#analysis"
+          >
+            <div
+              class="w-16 h-16 rounded-full flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-3xl"
+                data-icon="trending_up"
+                >trending_up</span
+              >
+            </div>
+            <span
+              class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary"
+              >Phương pháp giao dịch</span
+            >
+          </a>
+          <a
+            class="flex flex-col items-center gap-3 group transition-transform active:scale-95"
+            href="#community"
+          >
+            <div
+              class="w-16 h-16 rounded-full flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors"
+            >
+              <span
+                class="material-symbols-outlined text-primary text-3xl"
+                data-icon="groups"
+                >groups</span
+              >
+            </div>
+            <span
+              class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary"
+              >Kết nối nhà giao dịch</span
+            >
+          </a>
+        </div>
+        <!-- Join Card -->
+        <div
+          class="bg-surface-container-lowest/80 backdrop-blur-xl p-8 rounded-xl card-border w-full max-w-md mx-auto shadow-2xl"
+        >
+          <h3 class="font-headline-md text-headline-md mb-2 text-white">
+            THAM GIA NHÓM <span class="text-primary">MIỄN PHÍ</span>
+          </h3>
+          <p
+            class="font-label-sm text-label-sm text-on-surface-variant mb-8 uppercase tracking-widest"
+          >
+            Không spam – Không phí ẩn – Chỉ giá trị thực sự
+          </p>
+          <div class="space-y-4">
+            <div class="relative">
+              <span
+                class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                data-icon="person"
+                >person</span
+              >
+              <input
+                class="w-full bg-surface border border-outline-variant rounded-lg py-4 pl-12 pr-4 text-on-surface focus:outline-none focus:border-primary transition-colors font-body-md"
+                placeholder="Nhập tên của bạn"
+                type="text"
+              />
+            </div>
+            <button
+              class="w-full bg-primary text-on-primary py-4 rounded-lg font-headline-md font-bold flex items-center justify-center gap-2 glow-hover transition-all active:scale-95"
+            >
+              <span class="material-symbols-outlined" data-icon="send"
+                >send</span
+              >
+              THAM GIA NGAY
+            </button>
+          </div>
+          <div class="mt-6 flex items-center justify-center gap-2 opacity-60">
+            <span class="material-symbols-outlined text-sm" data-icon="lock"
+              >lock</span
+            >
+            <span class="font-label-sm text-label-sm"
+              >Thông tin của bạn được bảo mật tuyệt đối.</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Section 1: Signals -->
+    <section
+      id="signals"
+      class="relative overflow-hidden py-20 md:py-28 px-gutter bg-[#020706] text-white"
+    >
+      <!-- Background glow -->
+      <div class="absolute inset-0 pointer-events-none">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(78,255,60,0.14),transparent_48%)]"
+        ></div>
+        <div
+          class="absolute left-0 top-0 h-full w-1/3 bg-gradient-to-r from-primary/10 to-transparent"
+        ></div>
+        <div
+          class="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-primary/10 to-transparent"
+        ></div>
+      </div>
+
+      <div class="relative max-w-[1440px] mx-auto">
+        <!-- Heading -->
+        <div class="text-center max-w-5xl mx-auto mb-12 md:mb-16">
+          <span
+            class="text-primary uppercase tracking-widest mb-4 block text-label-sm"
+          >
+            01 / Góc nhìn thị trường
+          </span>
+
+          <h3
+            class="text-[32px] leading-[40px] md:text-[48px] md:leading-[58px] font-bold text-white max-w-3xl mx-auto"
+          >
+            Thị trường luôn để lại dấu vết.<br />
+            ARUMT giúp bạn
+            <span class="text-primary">nhìn rõ hơn.</span>
+          </h3>
+
+          <p class="mt-5 text-white/60 text-sm md:text-base">
+            Cùng một thị trường, góc nhìn khác nhau tạo nên kết quả khác nhau.
+          </p>
+        </div>
+
+        <!-- Compare Box -->
+        <div
+          class="grid xl:grid-cols-[minmax(0,1fr)_88px_minmax(0,1fr)] gap-6 xl:gap-8 items-stretch"
+        >
+          <!-- Left Card -->
+          <div
+            class="relative z-10 rounded-2xl border border-white/15 bg-black/35 backdrop-blur p-5 sm:p-6 lg:p-8 overflow-hidden"
+          >
+            <h4
+              class="text-center uppercase tracking-wide text-white/70 font-semibold mb-8"
+            >
+              Nhìn thị trường theo cách thông thường
+            </h4>
+
+            <div class="relative lg:pr-[210px] xl:pr-[240px]">
+              <div class="space-y-5 md:space-y-6 min-w-0">
+                <!-- Item 1 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-error"
+                      >search_off</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Không nhận diện được xu hướng thị trường
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Dễ bị nhiễu bởi biến động ngắn hạn, khó nhìn ra xu hướng chính.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-error"
+                      >campaign</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Bị cuốn theo tin tức và tâm lý đám đông
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Quyết định giao dịch bị ảnh hưởng bởi tin tức nóng và cảm xúc của đám đông.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-error"
+                      >visibility_off</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Bỏ lỡ những cơ hội rõ ràng
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Thiếu dữ liệu và góc nhìn đa chiều
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-error">rule</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Thiếu kịch bản trước khi hành động
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                        Vào lệnh mà không có kế hoạch rõ ràng cho điểm vào, chốt lời và cắt lỗ.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone image -->
+              <div
+                class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[180px] xl:w-[210px]"
+              >
+                <img
+                  src="down-trend.png"
+                  alt="Market without ARUMT"
+                  class="w-full h-[190px] xl:h-[400px] object-cover rounded-2xl border border-white/10 shadow-2xl"
+                />
+              </div>
+            </div>
+
+            <div
+              class="mt-8 rounded-lg bg-white/5 border border-white/10 px-4 md:px-5 py-4 flex items-start sm:items-center gap-3 text-white/70 text-sm md:text-base"
+            >
+              <span class="material-symbols-outlined text-error shrink-0"
+                >warning</span
+              >
+              <span>Dữ liệu phân tán – Nhiều thông tin – Rủi ro cao</span>
+            </div>
+          </div>
+
+          <!-- VS -->
+          <div class="relative z-30 flex items-center justify-center order-none">
+            <div
+              class="w-16 h-16 md:w-20 md:h-20 rounded-full border border-primary/40 bg-[#10230a] flex items-center justify-center text-primary text-xl md:text-2xl font-bold shadow-[0_0_40px_rgba(95,255,61,0.45)]"
+            >
+              VS
+            </div>
+          </div>
+
+          <!-- Right Card -->
+          <div
+            class="relative z-10 rounded-2xl border border-primary/60 bg-primary/5 backdrop-blur p-5 sm:p-6 lg:p-8 shadow-[0_0_50px_rgba(95,255,61,0.18)] overflow-hidden"
+          >
+            <h4
+              class="text-center uppercase tracking-wide text-white font-semibold mb-8"
+            >
+              Nhìn thị trường cùng <span class="text-primary">ARUMT</span>
+            </h4>
+
+            <div class="relative lg:pr-[210px] xl:pr-[240px]">
+              <div class="space-y-5 md:space-y-6 min-w-0">
+                <!-- Item 1 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-primary"
+                      >trending_up</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Cập nhật góc nhìn thị trường mỗi ngày
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Xu hướng chính xác, dữ liệu luôn được làm mới
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-primary"
+                      >frame_inspect</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Nhận diện vùng giá cần hành động
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Xác định hỗ trợ, kháng cự và vùng thanh khoản
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-primary"
+                      >crisis_alert</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Xác định cơ hội và rủi ro
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Tín hiệu rõ ràng, cơ hội được lọc kỹ
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div
+                  class="grid grid-cols-[48px_minmax(0,1fr)] gap-4 items-start"
+                >
+                  <div
+                    class="w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-primary"
+                      >workspace_premium</span
+                    >
+                  </div>
+                  <div class="min-w-0">
+                    <h5
+                      class="text-base md:text-lg font-semibold leading-snug text-white"
+                    >
+                      Tiếp cận góc nhìn giao dịch từ master
+                    </h5>
+                    <p class="text-sm text-white/50 leading-relaxed">
+                      Kịch bản giao dịch chi tiết, quản trị rủi ro tối ưu
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone image -->
+              <div
+                class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[180px] xl:w-[210px]"
+              >
+                <img
+                  src="up-trend.png"
+                  alt="Market with ARUMT"
+                  class="w-full h-[190px] xl:h-[400px] object-cover rounded-2xl border border-primary/30 shadow-2xl"
+                />
+              </div>
+            </div>
+
+            <div
+              class="mt-8 rounded-lg bg-primary/10 border border-primary/30 px-4 md:px-5 py-4 flex items-start sm:items-center gap-3 text-primary text-sm md:text-base"
+            >
+              <span class="material-symbols-outlined shrink-0">verified_user</span>
+              <span>Dữ liệu sắc bén – Góc nhìn rõ ràng – Hành động tự tin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Benefits -->
+        <div
+          class="mt-10 rounded-xl border border-white/10 bg-black/40 backdrop-blur px-5 md:px-6 py-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5 items-center"
+        >
+          <div class="flex items-center gap-3 text-white/80">
+            <span class="material-symbols-outlined text-primary">trending_up</span>
+            <span>Góc nhìn khách quan</span>
+          </div>
+
+          <div class="flex items-center gap-3 text-white/80">
+            <span class="material-symbols-outlined text-primary">sync</span>
+            <span>Cập nhật liên tục</span>
+          </div>
+
+          <div class="flex items-center gap-3 text-white/80">
+            <span class="material-symbols-outlined text-primary">my_location</span>
+            <span>Hành động chính xác</span>
+          </div>
+
+          <div class="flex items-center gap-3 text-white/80">
+            <span class="material-symbols-outlined text-primary">shield</span>
+            <span>Hiệu quả vượt trội</span>
+          </div>
+
+          <a
+            href="#"
+            class="sm:col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-4 text-black font-bold shadow-[0_0_30px_rgba(95,255,61,0.35)] hover:brightness-110 transition text-sm md:text-base"
+          >
+            TRẢI NGHIỆM
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Section 2: Analysis -->
+    <section class="py-xl px-gutter bg-background" id="analysis">
+      <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-16">
+          <span
+            class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
+            >02 / Phân tích thị trường</span
+          >
+          <h2
+            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6"
+          >
+            Tư Duy Chuyên Sâu
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-4xl mb-6"
+              data-icon="analytics"
+              >analytics</span
+            >
+            <h3
+              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
+            >
+              Phân Tích Kỹ Thuật
+            </h3>
+            <p class="text-on-surface-variant">
+              Giải mã các mô hình giá, nến Nhật và các chỉ báo kỹ thuật tiên
+              tiến nhất hiện nay.
+            </p>
+          </div>
+          <div
+            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-4xl mb-6"
+              data-icon="newspaper"
+              >newspaper</span
+            >
+            <h3
+              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
+            >
+              Tin Tức Kinh Tế
+            </h3>
+            <p class="text-on-surface-variant">
+              Phân tích tác động của các sự kiện kinh tế quan trọng (Non-farm,
+              CPI, lãi suất FED) đến tiền tệ.
+            </p>
+          </div>
+          <div
+            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-4xl mb-6"
+              data-icon="psychology"
+              >psychology</span
+            >
+            <h3
+              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
+            >
+              Tâm Lý Giao Dịch
+            </h3>
+            <p class="text-on-surface-variant">
+              Kỹ năng quản lý cảm xúc và kiểm soát lòng tham/nỗi sợ hãi trong
+              giao dịch thực chiến.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Section 3: Community -->
+    <section class="py-xl px-gutter bg-surface-container-lowest" id="community">
+      <div
+        class="max-w-container-max mx-auto flex flex-col md:flex-row gap-12 items-center"
+      >
+        <div class="md:w-1/2">
+          <div class="relative">
+            <div
+              class="absolute -top-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-3xl"
+            ></div>
+            <img
+              alt="Community Members"
+              class="w-full h-80 object-cover rounded-2xl card-border"
+              data-alt="A diverse and energetic group of young professionals collaborating in a high-tech, modern co-working environment. The room features multiple large monitors displaying financial data and charts. The lighting is low-key with glowing green neon accents that reflect off glass surfaces, creating a vibrant and collaborative atmosphere for forex trading enthusiasts."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzXlNJOg4E8GWqUi0DXyWwR0t5_U3WbFNKmVQudrsFJBe12qsn7COMcmE5_Rc8yqV6eOkH7nPRlA2l7qcyC-4M-GJCv-aE5Tsr2ooasCGSHtqYgFdcOAkP30XpWt77T4vUJ9IVzpancpLUq5paCnc-DoXTuSoI8Dc_0_zTfO9JBWJZQN5jk7DMZnxtJFURvNTcSk44PHpHrljElgEIgJJXQNm0R0UfiibfuLA0k5EfWNiPEZkNa_aD55-K1k4zhUppt7o4gBTHPuk"
+            />
+          </div>
+        </div>
+        <div class="md:w-1/2">
+          <span
+            class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
+            >03 / Cộng đồng hỗ trợ</span
+          >
+          <h2
+            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6"
+          >
+            Chúng Tôi Đồng Hành Cùng Bạn 24/7
+          </h2>
+          <p class="text-on-surface-variant mb-8 text-body-lg">
+            Đừng giao dịch một mình. Gia nhập mạng lưới hàng nghìn nhà giao dịch
+            để cùng chia sẻ kinh nghiệm, hỗ trợ lẫn nhau và cùng nhau kiếm tiền.
+          </p>
+          <div class="flex gap-12">
+            <div>
+              <span class="text-primary text-4xl font-extrabold block mb-2"
+                >10K+</span
+              >
+              <span class="font-label-sm text-label-sm uppercase opacity-60"
+                >Thành viên</span
+              >
+            </div>
+            <div>
+              <span class="text-primary text-4xl font-extrabold block mb-2"
+                >95%</span
+              >
+              <span class="font-label-sm text-label-sm uppercase opacity-60"
+                >Sự hài lòng</span
+              >
+            </div>
+            <div>
+              <span class="text-primary text-4xl font-extrabold block mb-2"
+                >24h</span
+              >
+              <span class="font-label-sm text-label-sm uppercase opacity-60"
+                >Hỗ trợ</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Consultant Section -->
+    <section class="py-xl px-gutter bg-background" id="consultant">
+      <div class="max-w-container-max mx-auto text-center">
+        <span
+          class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
+          >Chuyên gia tư vấn</span
+        >
+        <h2
+          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-16"
+        >
+          CHUYÊN GIA TƯ VẤN
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Consultant Card 1 -->
+          <div
+            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
+          >
+            <div
+              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
+            >
+              <img
+                alt="Nguyễn Văn A"
+                class="w-full h-full object-cover rounded-full"
+                data-alt="A professional headshot of a confident male financial consultant in his late 30s wearing a sharp black suit. He has a warm yet authoritative expression, set against a dark, minimalist studio background with subtle cool-toned rim lighting. The style is executive and high-end, evoking trust and expertise in a professional corporate setting."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiXxZYmSGn8yG7cv3QjXoRKRjGMDPn_UkE434jRTMXChwn2IGXlpIsvrJUBkedcGFzxheOzKuRP-rDTLE5xRCia9CO4XaSUC6GyOFUwIPv9pspDg0pnuhl-3bStX2cE0LFfFET2novZSDgH-D5NiYU5l5KPoBsrHi-GZON3Ym9a2QZeeFzp2YbEqLz1Cju2u1W81LeQswe2_9UzZjHdw6kGucB-1pMQGFDBhPQPJMW27yKm_Hlc7YuWIzkw_gxlHaGc60nGX5RbJw"
+              />
+            </div>
+            <h4 class="font-headline-md text-headline-md mb-1">Nguyễn Văn A</h4>
+            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
+              Senior Trading Consultant
+            </p>
+            <button
+              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined" data-icon="forum"
+                >forum</span
+              >
+              Kết nối ngay
+            </button>
+          </div>
+          <!-- Consultant Card 2 -->
+          <div
+            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
+          >
+            <div
+              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
+            >
+              <img
+                alt="Trần Thị B"
+                class="w-full h-full object-cover rounded-full"
+                data-alt="A sophisticated headshot of a female senior analyst with an intelligent and focused expression. She is wearing professional attire against a deep grey background with a soft, cinematic glowing light accent. The image radiates professional integrity, wisdom, and leadership in the financial sector, maintaining a high-contrast corporate aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB-MihOvds42DEkD_fkar2cFlPf8blZo7mN3JxdLZWNhnNv6kjZ2jQG61atbfuBu40ZSQaVzZuncpFtX1hAbDKVgK8DXsKUhNzh7C_1FAURGzm03VAZ3pZ44EDBBKZZYMVDAmNStuPneCRgjAFfFkK1aYnvYqQTVXBciqSQsxJkN7TIZAO-0SCB3gcYT0jYUIFZsrcnnrc_725PVoj5UEZKGFzpl84sGlO81POpRxyS-Bl52yw5jWMKliHjIcJVsYQsBuM4-WrTHk"
+              />
+            </div>
+            <h4 class="font-headline-md text-headline-md mb-1">Trần Thị B</h4>
+            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
+              Risk Management Expert
+            </p>
+            <button
+              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined" data-icon="forum"
+                >forum</span
+              >
+              Kết nối ngay
+            </button>
+          </div>
+          <!-- Consultant Card 3 -->
+          <div
+            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
+          >
+            <div
+              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
+            >
+              <img
+                alt="Lê Hoàng C"
+                class="w-full h-full object-cover rounded-full"
+                data-alt="A professional close-up of a male market analyst with sharp, observant features. He is dressed in business casual against a dark, tech-oriented background with subtle green neon lights suggesting a high-speed trading environment. The overall mood is precise, modern, and energetic, conveying technical mastery and professional competence."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDvyQKYfvUoUVzwshxBlyAQdmZMKfcfbKszfMhIB5kRb1sQVFxLRxPOdarJufdKqbSK_6lQgblo7PUcAQfb_AulsAYxX1vl0VBMWgIFtT_1ZTv890W8k4zJI0JsfBtrG56LixGmFgbJRdjRnHI0MA2DD517_xT2NImGN5hWiTFUXaBXcJPc5hsuajkuuAuHTReM9dl9G5juQbj5bJkXud10a2Cyg2FV4UwVlmnrl24g9RBNCnTpFyJ7xfPop_22KN99DBN4UAhGsk"
+              />
+            </div>
+            <h4 class="font-headline-md text-headline-md mb-1">Lê Hoàng C</h4>
+            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
+              Forex Strategy Mentor
+            </p>
+            <button
+              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined" data-icon="forum"
+                >forum</span
+              >
+              Kết nối ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest py-xl px-gutter">
+      <div class="max-w-container-max mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12"
+        >
+          <div class="flex items-center gap-2">
+            <span
+              class="material-symbols-outlined text-primary text-4xl"
+              data-icon="bar_chart"
+              >bar_chart</span
+            >
+            <span
+              class="font-display-xl text-headline-md font-extrabold tracking-tighter text-on-surface"
+              >FOREX</span
+            >
+          </div>
+          <div class="flex flex-wrap justify-center gap-6">
+            <a
+              class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              >Privacy Policy</a
+            >
+            <a
+              class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              >Terms of Service</a
+            >
+            <a
+              class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              >Risk Disclosure</a
+            >
+            <a
+              class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              >Contact Us</a
+            >
+          </div>
+        </div>
+        <div
+          class="border-t border-outline-variant pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="font-label-sm text-label-sm text-on-surface-variant">
+            © 2024 FOREX TRADING SERVICE. ALL RIGHTS RESERVED.
+          </p>
+          <div class="flex gap-4">
+            <a
+              class="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              ><span class="material-symbols-outlined" data-icon="share"
+                >share</span
+              ></a
+            >
+            <a
+              class="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+              ><span class="material-symbols-outlined" data-icon="public"
+                >public</span
+              ></a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Scroll Reveal Micro-interaction Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const observerOptions = {
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("opacity-100", "translate-y-0");
+              entry.target.classList.remove("opacity-0", "translate-y-10");
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll("section").forEach((section) => {
+          section.classList.add(
+            "transition-all",
+            "duration-700",
+            "opacity-0",
+            "translate-y-10",
+          );
+          observer.observe(section);
+        });
+      });
+    </script>
+  </body>
+</html>
