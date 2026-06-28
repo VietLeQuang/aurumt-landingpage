@@ -11,6 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&amp;display=swap"
       rel="stylesheet"
     />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
       rel="stylesheet"
@@ -139,7 +140,9 @@
       };
     </script>
     <style>
-      
+      html {
+        scroll-behavior: smooth;
+      }
       .material-symbols-outlined {
         font-variation-settings:
           "FILL" 0,
@@ -172,27 +175,12 @@
         background: #98f040;
       }
       * {
-        font-family:
-          "Sora",
-          Inter,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          Arial,
-          sans-serif;
+        font-family: "Manrope", sans-serif;
       }
       html,
       body {
-        font-family:
-          "Sora",
-          Inter,
-          system-ui,
-          sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeLegibility;
+        margin: 0;
+        padding: 0;
       }
     </style>
     <style>
@@ -201,6 +189,22 @@
       }
     </style>
   </head>
+  <div class="fixed right-5 bottom-6 z-[9999] group">
+  <a
+    href="#join-form"
+    class="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-on-primary shadow-[0_0_35px_rgba(152,240,64,0.45)] transition-all duration-300 hover:scale-110"
+  >
+    <span class="material-symbols-outlined" style="font-size:30px;">
+      rocket_launch
+    </span>
+  </a>
+
+  <div
+    class="absolute right-20 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl bg-black px-4 py-2 text-sm text-white opacity-0 group-hover:opacity-100 transition pointer-events-none"
+  >
+    Tham gia ngay
+  </div>
+</div>
   <body class="bg-background text-on-surface font-body-md overflow-x-hidden">
     <!-- Top Navigation Bar -->
     <header
@@ -311,6 +315,7 @@
         </div>
         <!-- Join Card -->
         <div
+          id="join-form"
           class="bg-surface-container-lowest/80 backdrop-blur-xl p-8 rounded-xl card-border w-full max-w-md mx-auto shadow-2xl"
         >
           <h3 class="font-headline-md text-headline-md mb-2 text-white">
@@ -692,233 +697,223 @@
         </div>
       </div>
     </section>
-    <!-- Section 2: Analysis -->
-    <section class="py-xl px-gutter bg-background" id="analysis">
-      <div class="max-w-container-max mx-auto">
+    <!-- Section 2: Analysis - Phương pháp giao dịch -->
+    <section class="relative overflow-hidden py-xl px-gutter bg-background" id="analysis">
+      <!-- Background glow -->
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute left-1/2 top-0 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"></div>
+        <div class="absolute right-0 bottom-0 h-[320px] w-[320px] rounded-full bg-blue-500/10 blur-[120px]"></div>
+      </div>
+
+      <div class="relative max-w-container-max mx-auto">
+
+        <!-- Heading -->
         <div class="text-center mb-16">
-          <span
-            class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
-            >02 / Phân tích thị trường</span
-          >
-          <h2
-            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6"
-          >
-            Tư Duy Chuyên Sâu
+          <span class="text-primary font-label-sm text-label-sm uppercase tracking-[0.28em] mb-4 block">
+            02 / Phương pháp giao dịch
+          </span>
+
+          <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6">
+            Hệ Thống — Kỷ Luật —
+            <span class="relative inline-block text-primary">
+              Quản Trị Rủi Ro
+              <span class="absolute -bottom-2 left-0 h-[3px] w-full rounded-full bg-primary/70"></span>
+            </span>
           </h2>
+
+          <p class="text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+            Tại AurumT, mọi quyết định giao dịch đều được xây dựng trên nền tảng hệ thống rõ ràng,
+            kỷ luật nhất quán và quản trị rủi ro chặt chẽ.
+          </p>
         </div>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div
-            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
-          >
-            <span
-              class="material-symbols-outlined text-primary text-4xl mb-6"
-              data-icon="analytics"
-              >analytics</span
-            >
-            <h3
-              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
-            >
-              Phân Tích Kỹ Thuật
-            </h3>
-            <p class="text-on-surface-variant">
-              Giải mã các mô hình giá, nến Nhật và các chỉ báo kỹ thuật tiên
-              tiến nhất hiện nay.
-            </p>
+
+        <!-- Content -->
+        <div class="grid md:grid-cols-2 gap-8 lg:gap-10 mb-16 items-stretch">
+
+          <!-- Checklist -->
+          <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-primary/40 via-white/10 to-transparent">
+            <div class="h-full rounded-3xl bg-surface-container-low/90 backdrop-blur-xl p-7 md:p-10">
+              <ul class="space-y-4">
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Hệ thống giao dịch nhất quán và xuyên suốt</p>
+                </li>
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Đội ngũ chuyên môn cao, trực tiếp quản lý quỹ 500k$</p>
+                </li>
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Chiến lược giao dịch sắc bén</p>
+                </li>
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Quản trị rủi ro chặt chẽ</p>
+                </li>
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Tư duy giao dịch thuận xu hướng</p>
+                </li>
+
+                <li class="group flex items-start gap-4 rounded-2xl p-3 transition hover:bg-white/[0.04]">
+                  <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5 shadow-[0_0_20px_rgba(152,240,64,0.18)]">
+                    <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                  </span>
+                  <p class="text-on-surface font-semibold leading-relaxed">Liên tục cải thiện phương pháp theo nhật ký giao dịch</p>
+                </li>
+
+              </ul>
+            </div>
           </div>
-          <div
-            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
-          >
-            <span
-              class="material-symbols-outlined text-primary text-4xl mb-6"
-              data-icon="newspaper"
-              >newspaper</span
-            >
-            <h3
-              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
-            >
-              Tin Tức Kinh Tế
-            </h3>
-            <p class="text-on-surface-variant">
-              Phân tích tác động của các sự kiện kinh tế quan trọng (Non-farm,
-              CPI, lãi suất FED) đến tiền tệ.
-            </p>
+
+          <!-- Image -->
+          <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-primary/40 via-blue-500/20 to-transparent">
+            <div class="relative h-full min-h-[360px] overflow-hidden rounded-3xl bg-surface-container-low card-border">
+              <img
+                src="/sec_2.png"
+                alt="Hệ thống - Kỷ luật - Quản trị rủi ro"
+                class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
+              />
+
+              <!-- Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent"></div>
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(152,240,64,0.08),transparent_65%)]"></div>
+
+              <!-- Caption -->
+              <div class="absolute left-6 right-6 bottom-6 rounded-2xl border border-white/10 bg-black/35 backdrop-blur-md p-5">
+                <p class="text-on-surface font-semibold leading-relaxed">
+                  Lợi nhuận bền vững không đến từ may mắn, mà đến từ hệ thống,
+                  kỷ luật và quản trị rủi ro nghiêm ngặt.
+                </p>
+              </div>
+            </div>
           </div>
-          <div
-            class="bg-surface-container-low p-8 rounded-xl card-border hover:border-primary/50 transition-all group"
-          >
-            <span
-              class="material-symbols-outlined text-primary text-4xl mb-6"
-              data-icon="psychology"
-              >psychology</span
-            >
-            <h3
-              class="font-headline-md text-headline-md mb-4 group-hover:text-primary transition-colors"
-            >
-              Tâm Lý Giao Dịch
-            </h3>
-            <p class="text-on-surface-variant">
-              Kỹ năng quản lý cảm xúc và kiểm soát lòng tham/nỗi sợ hãi trong
-              giao dịch thực chiến.
-            </p>
-          </div>
+
         </div>
       </div>
     </section>
     <!-- Section 3: Community -->
-    <section class="py-xl px-gutter bg-surface-container-lowest" id="community">
-      <div
-        class="max-w-container-max mx-auto flex flex-col md:flex-row gap-12 items-center"
-      >
-        <div class="md:w-1/2">
-          <div class="relative">
-            <div
-              class="absolute -top-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-3xl"
-            ></div>
-            <img
-              alt="Community Members"
-              class="w-full h-80 object-cover rounded-2xl card-border"
-              data-alt="A diverse and energetic group of young professionals collaborating in a high-tech, modern co-working environment. The room features multiple large monitors displaying financial data and charts. The lighting is low-key with glowing green neon accents that reflect off glass surfaces, creating a vibrant and collaborative atmosphere for forex trading enthusiasts."
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzXlNJOg4E8GWqUi0DXyWwR0t5_U3WbFNKmVQudrsFJBe12qsn7COMcmE5_Rc8yqV6eOkH7nPRlA2l7qcyC-4M-GJCv-aE5Tsr2ooasCGSHtqYgFdcOAkP30XpWt77T4vUJ9IVzpancpLUq5paCnc-DoXTuSoI8Dc_0_zTfO9JBWJZQN5jk7DMZnxtJFURvNTcSk44PHpHrljElgEIgJJXQNm0R0UfiibfuLA0k5EfWNiPEZkNa_aD55-K1k4zhUppt7o4gBTHPuk"
-            />
-          </div>
-        </div>
-        <div class="md:w-1/2">
-          <span
-            class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
-            >03 / Cộng đồng hỗ trợ</span
-          >
-          <h2
-            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6"
-          >
-            Chúng Tôi Đồng Hành Cùng Bạn 24/7
-          </h2>
-          <p class="text-on-surface-variant mb-8 text-body-lg">
-            Đừng giao dịch một mình. Gia nhập mạng lưới hàng nghìn nhà giao dịch
-            để cùng chia sẻ kinh nghiệm, hỗ trợ lẫn nhau và cùng nhau kiếm tiền.
-          </p>
-          <div class="flex gap-12">
-            <div>
-              <span class="text-primary text-4xl font-extrabold block mb-2"
-                >10K+</span
-              >
-              <span class="font-label-sm text-label-sm uppercase opacity-60"
-                >Thành viên</span
-              >
-            </div>
-            <div>
-              <span class="text-primary text-4xl font-extrabold block mb-2"
-                >95%</span
-              >
-              <span class="font-label-sm text-label-sm uppercase opacity-60"
-                >Sự hài lòng</span
-              >
-            </div>
-            <div>
-              <span class="text-primary text-4xl font-extrabold block mb-2"
-                >24h</span
-              >
-              <span class="font-label-sm text-label-sm uppercase opacity-60"
-                >Hỗ trợ</span
-              >
-            </div>
-          </div>
-        </div>
+    <section class="relative overflow-hidden py-xl px-gutter bg-surface-container-lowest" id="community">
+      <!-- Background glow -->
+      <div class="pointer-events-none absolute inset-0">
+        <div class="absolute left-0 top-1/4 h-[420px] w-[420px] rounded-full bg-primary/10 blur-[140px]"></div>
+        <div class="absolute right-0 bottom-0 h-[340px] w-[340px] rounded-full bg-primary/10 blur-[130px]"></div>
       </div>
-    </section>
-    <!-- Consultant Section -->
-    <section class="py-xl px-gutter bg-background" id="consultant">
-      <div class="max-w-container-max mx-auto text-center">
-        <span
-          class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
-          >Chuyên gia tư vấn</span
-        >
-        <h2
-          class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-16"
-        >
-          CHUYÊN GIA TƯ VẤN
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Consultant Card 1 -->
-          <div
-            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
-          >
-            <div
-              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
-            >
+
+      <div class="relative max-w-container-max mx-auto">
+        <div class="grid md:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-12 items-stretch">
+
+          <!-- Image -->
+          <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-primary/50 via-white/10 to-transparent">
+            <div class="relative h-[540px] md:h-full min-h-[620px] overflow-hidden rounded-3xl bg-background card-border">
               <img
-                alt="Nguyễn Văn A"
-                class="w-full h-full object-cover rounded-full"
-                data-alt="A professional headshot of a confident male financial consultant in his late 30s wearing a sharp black suit. He has a warm yet authoritative expression, set against a dark, minimalist studio background with subtle cool-toned rim lighting. The style is executive and high-end, evoking trust and expertise in a professional corporate setting."
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiXxZYmSGn8yG7cv3QjXoRKRjGMDPn_UkE434jRTMXChwn2IGXlpIsvrJUBkedcGFzxheOzKuRP-rDTLE5xRCia9CO4XaSUC6GyOFUwIPv9pspDg0pnuhl-3bStX2cE0LFfFET2novZSDgH-D5NiYU5l5KPoBsrHi-GZON3Ym9a2QZeeFzp2YbEqLz1Cju2u1W81LeQswe2_9UzZjHdw6kGucB-1pMQGFDBhPQPJMW27yKm_Hlc7YuWIzkw_gxlHaGc60nGX5RbJw"
+                src="/sec_3.png"
+                alt="Cộng đồng nhà giao dịch AurumT"
+                class="absolute inset-0 h-full w-full object-cover object-center transition duration-700 hover:scale-105"
               />
+
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(152,240,64,0.08),transparent_65%)]"></div>
+
+              <!-- Text overlay -->
+              <div class="absolute left-5 right-5 bottom-5 rounded-2xl border border-white/10 bg-black/45 backdrop-blur-md p-5 md:p-6">
+                <p class="text-primary text-sm font-semibold uppercase tracking-widest mb-2">
+                  Trading Community
+                </p>
+
+                <p class="text-on-surface text-lg md:text-xl font-bold leading-relaxed mb-4">
+                  Đừng giao dịch một mình. Hãy phát triển cùng cộng đồng có định hướng.
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+                  <div>
+                    <span class="text-primary text-2xl md:text-3xl font-extrabold block">10K+</span>
+                    <span class="text-on-surface-variant text-[11px] uppercase tracking-widest">Thành viên</span>
+                  </div>
+
+                  <div>
+                    <span class="text-primary text-2xl md:text-3xl font-extrabold block">95%</span>
+                    <span class="text-on-surface-variant text-[11px] uppercase tracking-widest">Hài lòng</span>
+                  </div>
+
+                  <div>
+                    <span class="text-primary text-2xl md:text-3xl font-extrabold block">24h</span>
+                    <span class="text-on-surface-variant text-[11px] uppercase tracking-widest">Hỗ trợ</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h4 class="font-headline-md text-headline-md mb-1">Nguyễn Văn A</h4>
-            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
-              Senior Trading Consultant
-            </p>
-            <button
-              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined" data-icon="forum"
-                >forum</span
-              >
-              Kết nối ngay
-            </button>
           </div>
-          <!-- Consultant Card 2 -->
-          <div
-            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
-          >
-            <div
-              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
-            >
-              <img
-                alt="Trần Thị B"
-                class="w-full h-full object-cover rounded-full"
-                data-alt="A sophisticated headshot of a female senior analyst with an intelligent and focused expression. She is wearing professional attire against a deep grey background with a soft, cinematic glowing light accent. The image radiates professional integrity, wisdom, and leadership in the financial sector, maintaining a high-contrast corporate aesthetic."
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB-MihOvds42DEkD_fkar2cFlPf8blZo7mN3JxdLZWNhnNv6kjZ2jQG61atbfuBu40ZSQaVzZuncpFtX1hAbDKVgK8DXsKUhNzh7C_1FAURGzm03VAZ3pZ44EDBBKZZYMVDAmNStuPneCRgjAFfFkK1aYnvYqQTVXBciqSQsxJkN7TIZAO-0SCB3gcYT0jYUIFZsrcnnrc_725PVoj5UEZKGFzpl84sGlO81POpRxyS-Bl52yw5jWMKliHjIcJVsYQsBuM4-WrTHk"
-              />
-            </div>
-            <h4 class="font-headline-md text-headline-md mb-1">Trần Thị B</h4>
-            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
-              Risk Management Expert
+
+          <!-- Content -->
+          <div class="flex flex-col justify-center">
+            <span class="text-primary font-label-sm text-label-sm uppercase tracking-[0.28em] mb-4 block">
+              03 / Cộng đồng hỗ trợ
+            </span>
+
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-6">
+              Kết Nối Cùng Cộng Đồng
+              <span class="text-primary">Nhà Giao Dịch</span>
+            </h2>
+
+            <p class="text-on-surface-variant mb-8 text-body-lg leading-relaxed">
+              Phát triển nhanh hơn khi bạn được học hỏi từ một cộng đồng đúng đắn,
+              cùng chia sẻ kinh nghiệm, phản biện thực chiến và đồng hành trong quá trình giao dịch.
             </p>
-            <button
-              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined" data-icon="forum"
-                >forum</span
-              >
-              Kết nối ngay
-            </button>
+
+            <ul class="space-y-4">
+              <li class="group flex items-start gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-primary/30 hover:bg-primary/[0.04]">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                </span>
+                <p class="text-on-surface font-semibold leading-relaxed">Tiếp cận và kết nối với master</p>
+              </li>
+
+              <li class="group flex items-start gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-primary/30 hover:bg-primary/[0.04]">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                </span>
+                <p class="text-on-surface font-semibold leading-relaxed">Tham gia các buổi gặp mặt trực tiếp</p>
+              </li>
+
+              <li class="group flex items-start gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-primary/30 hover:bg-primary/[0.04]">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                </span>
+                <p class="text-on-surface font-semibold leading-relaxed">Mở rộng tư duy giao dịch qua trao đổi thực chiến</p>
+              </li>
+
+              <li class="group flex items-start gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-primary/30 hover:bg-primary/[0.04]">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                </span>
+                <p class="text-on-surface font-semibold leading-relaxed">Trao đổi và phản biện thực chiến cùng cộng đồng</p>
+              </li>
+
+              <li class="group flex items-start gap-4 rounded-2xl border border-white/5 bg-white/[0.03] p-4 transition hover:border-primary/30 hover:bg-primary/[0.04]">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size:16px;">check</span>
+                </span>
+                <p class="text-on-surface font-semibold leading-relaxed">Đồng hành trên hành trình phát triển bền vững</p>
+              </li>
+            </ul>
           </div>
-          <!-- Consultant Card 3 -->
-          <div
-            class="bg-surface-container p-8 rounded-2xl card-border group hover:bg-surface-container-high transition-all"
-          >
-            <div
-              class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-primary p-1"
-            >
-              <img
-                alt="Lê Hoàng C"
-                class="w-full h-full object-cover rounded-full"
-                data-alt="A professional close-up of a male market analyst with sharp, observant features. He is dressed in business casual against a dark, tech-oriented background with subtle green neon lights suggesting a high-speed trading environment. The overall mood is precise, modern, and energetic, conveying technical mastery and professional competence."
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDvyQKYfvUoUVzwshxBlyAQdmZMKfcfbKszfMhIB5kRb1sQVFxLRxPOdarJufdKqbSK_6lQgblo7PUcAQfb_AulsAYxX1vl0VBMWgIFtT_1ZTv890W8k4zJI0JsfBtrG56LixGmFgbJRdjRnHI0MA2DD517_xT2NImGN5hWiTFUXaBXcJPc5hsuajkuuAuHTReM9dl9G5juQbj5bJkXud10a2Cyg2FV4UwVlmnrl24g9RBNCnTpFyJ7xfPop_22KN99DBN4UAhGsk"
-              />
-            </div>
-            <h4 class="font-headline-md text-headline-md mb-1">Lê Hoàng C</h4>
-            <p class="text-primary font-label-sm text-label-sm uppercase mb-8">
-              Forex Strategy Mentor
-            </p>
-            <button
-              class="w-full py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2"
-            >
-              <span class="material-symbols-outlined" data-icon="forum"
-                >forum</span
-              >
-              Kết nối ngay
-            </button>
-          </div>
+
         </div>
       </div>
     </section>
@@ -936,7 +931,7 @@
             >
             <span
               class="font-display-xl text-headline-md font-extrabold tracking-tighter text-on-surface"
-              >FOREX</span
+              >AURUMT</span
             >
           </div>
           <div class="flex flex-wrap justify-center gap-6">
@@ -966,7 +961,7 @@
           class="border-t border-outline-variant pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
         >
           <p class="font-label-sm text-label-sm text-on-surface-variant">
-            © 2024 FOREX TRADING SERVICE. ALL RIGHTS RESERVED.
+            © 2026  AURUMT TRADING SERVICE. ALL RIGHTS RESERVED.
           </p>
           <div class="flex gap-4">
             <a
